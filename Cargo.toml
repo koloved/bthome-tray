@@ -1,6 +1,6 @@
 [package]
 name = "bthome-tray"
-version = "0.1.1"
+version = "0.2.0"
 edition = "2024"
 description = "Ultra-lightweight cross-platform system tray utility for BTHome v2 BLE temperature sensors"
 
