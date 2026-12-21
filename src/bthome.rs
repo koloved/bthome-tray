@@ -1,9 +1,11 @@
 //! Pure BTHome v2 protocol parser, staleness calculation, and stack-allocated formatters.
 //!
-//! This module has zero dependencies on Windows APIs so it can be unit-tested in isolation.
+//! This module has zero platform dependencies so it can be reused and unit-tested on any OS.
 
 pub const BLE_SERVICE_DATA_16_TYPE: u8 = 0x16;
 pub const BTHOME_UUID_LE: [u8; 2] = [0xD2, 0xFC];
+pub const DEFAULT_INTERVAL_MINUTES: u32 = 5;
+pub const ALLOWED_INTERVALS: [u32; 5] = [1, 5, 15, 30, 60];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct BthomeReading {

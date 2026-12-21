@@ -2,9 +2,9 @@
 name = "bthome-tray"
 version = "0.1.1"
 edition = "2024"
-description = "Ultra-lightweight Windows 11 system tray utility for BTHome v2 BLE temperature sensors"
+description = "Ultra-lightweight cross-platform system tray utility for BTHome v2 BLE temperature sensors"
 
-[dependencies.windows]
+[target.'cfg(windows)'.dependencies.windows]
 version = "0.62.2"
 features = [
     "Devices_Bluetooth",

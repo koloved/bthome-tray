@@ -9,10 +9,7 @@ use windows::Win32::System::Registry::{
 };
 use windows::core::{PCWSTR, w};
 
-use crate::bthome::format_mac;
-
-pub const DEFAULT_INTERVAL_MINUTES: u32 = 5;
-pub const ALLOWED_INTERVALS: [u32; 5] = [1, 5, 15, 30, 60];
+use crate::bthome::{ALLOWED_INTERVALS, DEFAULT_INTERVAL_MINUTES, format_mac};
 
 const SETTINGS_SUBKEY_STR: &str = concat!("Software\\", env!("CARGO_PKG_NAME"), "\0");
 const PKG_NAME_STR: &str = concat!(env!("CARGO_PKG_NAME"), "\0");
