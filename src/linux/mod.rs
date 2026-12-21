@@ -368,7 +368,12 @@ fn extract_bthome_from_device_props(
                         {
                             let mut sv = iter_recurse(&mut se);
                             if iter_arg_type(&mut sv) == DBUS_TYPE_ARRAY {
-                                let bytes = iter_get_bytes(&mut sv);
+                                let mut bytes_iter = iter_recurse(&mut sv);
+                                let bytes = if iter_arg_type(&mut bytes_iter) == DBUS_TYPE_BYTE {
+                                    iter_get_bytes(&mut bytes_iter)
+                                } else {
+                                    &[]
+                                };
                                 if bytes.len() <= 126 {
                                     let mut raw = [0u8; 128];
                                     raw[0] = BTHOME_UUID_LE[0];
@@ -747,7 +752,7 @@ fn handle_session_msg(session: &Conn, sys: &Conn, state: &mut AppState, msg: &Ms
                     let _ = iter.as_mut().and_then(iter_get_str);
                     let prop = iter
                         .as_mut()
-                        .filter(|i| iter_next(i))
+                        .and_then(|i| iter_next(i).then_some(i))
                         .and_then(iter_get_str)
                         .unwrap_or("");
                     if let Some(reply) = msg.method_return() {
@@ -810,7 +815,7 @@ fn handle_session_msg(session: &Conn, sys: &Conn, state: &mut AppState, msg: &Ms
                     let _ = iter.as_mut().and_then(iter_get_str);
                     let prop = iter
                         .as_mut()
-                        .filter(|i| iter_next(i))
+                        .and_then(|i| iter_next(i).then_some(i))
                         .and_then(iter_get_str)
                         .unwrap_or("");
                     if let Some(reply) = msg.method_return() {
@@ -885,7 +890,7 @@ fn handle_session_msg(session: &Conn, sys: &Conn, state: &mut AppState, msg: &Ms
                     let parent_id = msg
                         .init_read()
                         .as_mut()
-                        .filter(|i| iter_arg_type(i) == DBUS_TYPE_INT32)
+                        .and_then(|i| (iter_arg_type(i) == DBUS_TYPE_INT32).then_some(i))
                         .map_or(0, iter_get_i32);
                     if let Some(reply) = msg.method_return() {
                         let mut args = reply.init_append();
